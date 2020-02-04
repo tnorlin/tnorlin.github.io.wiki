@@ -20,15 +20,15 @@ a BIND caching DNS server gets slower with a large cache (> 2GB)
 
 simple dynamic zone setup(BIND 9.7.2+) enable dynamic updates
 
-`zone "example.com" {
-     type master;
-     file "example.com­zone";
-     update­policy local;
-};`
+`zone "example.com" {`
+     `type master;`
+     `file "example.com­zone";`
+     `update­policy local;`
+`};`
 
 and use "nsupdate" to make changes to the zone (from the DNS servermachine)
 
-`# nsupdate ­l
-> update add www.example.com.   3600 IN A 192.0.2.80
-> update delete old.example.com. A
-> send`
+`# nsupdate ­l`
+`> update add www.example.com.   3600 IN A 192.0.2.80`
+`> update delete old.example.com. A`
+`> send`
